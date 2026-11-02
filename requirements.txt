@@ -1,4 +1,4 @@
-customtkinter>=5.2
+pywebview>=6.0
 matplotlib>=3.8
 reportlab>=4.0
 defusedxml>=0.7

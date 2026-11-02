@@ -1,0 +1,141 @@
+/* Base: fuentes locales, tokens de diseño (tema claro "papel de atlas" y oscuro "carta nocturna"),
+   reinicio y tipografía. */
+
+@font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../fonts/fraunces-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 600; font-style: italic; font-display: swap;
+  src: url("../fonts/fraunces-latin-600-italic.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("../fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  --f-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --f-texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --radio: 14px;
+  --radio-s: 9px;
+  --riel-ancho: 232px;
+  --rapido: 140ms;
+  --suave: 320ms cubic-bezier(.2, .7, .2, 1);
+}
+
+html[data-tema="claro"] {
+  color-scheme: light;
+  --papel: #f3eee4;
+  --papel-2: #ece5d6;
+  --superficie: #fcfaf4;
+  --superficie-2: #f6f1e6;
+  --tinta: #1b2a2b;
+  --tinta-2: #4f5f5e;
+  --tinta-3: #7a8885;
+  --linea: #ddd4c0;
+  --linea-fuerte: #c9bea5;
+  --marca: #0f5c5a;
+  --marca-2: #0b4745;
+  --marca-suave: #dcebe6;
+  --sobre-marca: #ffffff;
+  --acento: #e0540b;
+  --acento-suave: #fde8da;
+  --ok: #1f7a4d;
+  --ok-suave: #dcefe3;
+  --alerta: #a9650a;
+  --alerta-suave: #f8ebcf;
+  --error: #c2352f;
+  --error-suave: #f9e0dd;
+  --riel: #10292a;
+  --riel-texto: #bcd2cc;
+  --contorno: rgba(15, 92, 90, .085);
+  --sombra-1: 0 1px 0 rgba(27, 42, 43, .05), 0 8px 24px -12px rgba(27, 42, 43, .22);
+  --sombra-2: 0 2px 6px rgba(27, 42, 43, .08), 0 28px 56px -20px rgba(27, 42, 43, .38);
+}
+
+html[data-tema="oscuro"] {
+  color-scheme: dark;
+  --papel: #0d1516;
+  --papel-2: #111c1d;
+  --superficie: #142022;
+  --superficie-2: #1a2a2c;
+  --tinta: #e7efe9;
+  --tinta-2: #a3b5b1;
+  --tinta-3: #718983;
+  --linea: #253739;
+  --linea-fuerte: #34494b;
+  --marca: #5fd1c4;
+  --marca-2: #8fe3d8;
+  --marca-suave: #173532;
+  --sobre-marca: #062624;
+  --acento: #ff8a3d;
+  --acento-suave: #3a2214;
+  --ok: #4cc38a;
+  --ok-suave: #14301f;
+  --alerta: #e5b44f;
+  --alerta-suave: #35290f;
+  --error: #ff7a72;
+  --error-suave: #3b1816;
+  --riel: #091112;
+  --riel-texto: #97aeaa;
+  --contorno: rgba(95, 209, 196, .07);
+  --sombra-1: 0 1px 0 rgba(0, 0, 0, .35), 0 8px 24px -12px rgba(0, 0, 0, .6);
+  --sombra-2: 0 2px 6px rgba(0, 0, 0, .4), 0 28px 56px -20px rgba(0, 0, 0, .75);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: var(--f-texto);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background-color: var(--papel);
+  /* curvas de nivel: un guiño al mapa, fijas y muy sutiles */
+  background-image: repeating-radial-gradient(
+    circle at 96% -12%, transparent 0 34px, var(--contorno) 34px 35px);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 600; letter-spacing: -.015em;
+  line-height: 1.12; }
+h1 { font-size: clamp(1.9rem, 2.7vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+
+a { color: var(--marca); text-underline-offset: 3px; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 6px; }
+
+::selection { background: var(--acento); color: #fff; }
+
+/* barras de desplazamiento discretas */
+* { scrollbar-width: thin; scrollbar-color: var(--linea-fuerte) transparent; }
+
+.mono { font-family: var(--f-mono); font-feature-settings: "zero" 1; }
+
+.etiqueta {
+  font: 500 .72rem/1 var(--f-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

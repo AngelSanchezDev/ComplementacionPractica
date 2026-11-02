@@ -1,0 +1,99 @@
+/* Pantalla Mapa: mapa a pantalla completa con paneles flotantes. */
+
+.mapa-pagina { position: relative; height: 100%; }
+#mapa { position: absolute; inset: 0; background: var(--papel-2); font-family: var(--f-texto); }
+
+/* tema oscuro: se invierten los tiles de OpenStreetMap para que no deslumbren */
+html[data-tema="oscuro"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.55); }
+
+.panel-flotante {
+  position: absolute; z-index: 1000; background: color-mix(in srgb, var(--superficie) 94%, transparent);
+  backdrop-filter: blur(10px); border: 1px solid var(--linea); border-radius: 16px;
+  box-shadow: var(--sombra-2); }
+
+/* búsqueda */
+.mapa-busqueda { top: 1rem; left: 1rem; width: min(380px, calc(100% - 2rem)); padding: .5rem; }
+.mapa-busqueda form { display: flex; gap: .4rem; }
+.mapa-busqueda .entrada { border-color: transparent; background: var(--superficie-2); height: 40px; }
+.resultados-busqueda { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: 2px;
+  max-height: 260px; overflow: auto; }
+.resultados-busqueda button { width: 100%; text-align: left; border: 0; background: transparent;
+  padding: .55rem .7rem; border-radius: 9px; display: flex; gap: .6rem; align-items: start;
+  font-size: .86rem; line-height: 1.35; color: var(--tinta); }
+.resultados-busqueda button:hover { background: var(--superficie-2); }
+.resultados-busqueda .icono { color: var(--acento); margin-top: 2px; }
+.resultados-busqueda .nada { padding: .6rem .7rem; color: var(--tinta-3); font-size: .86rem; }
+
+/* capas */
+.mapa-capas { top: 1rem; right: 1rem; width: min(390px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem); display: flex; flex-direction: column; }
+.capas-cab { display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .9rem 1rem .7rem 1.1rem; }
+.capas-cab h2 { font-size: 1.1rem; display: flex; align-items: center; gap: .6rem; }
+.capas-cab .cuenta { font: 500 .72rem var(--f-mono); color: var(--tinta-3); }
+.capas-cuerpo { overflow: auto; padding: 0 1rem 1rem; display: grid; gap: .8rem; }
+.capas-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.capas-acciones .btn { white-space: nowrap; padding: 0 .6rem; font-size: .82rem; }
+.form-url { display: grid; gap: .5rem; padding: .8rem; border-radius: 12px; background: var(--superficie-2); }
+.form-url .fila { display: flex; gap: .4rem; }
+.form-url .entrada { height: 38px; font-size: .84rem; }
+
+.capas-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.capa-item { display: grid; gap: .5rem; padding: .7rem .8rem; border: 1px solid var(--linea);
+  border-radius: 12px; background: var(--superficie); }
+.capa-fila { display: flex; align-items: center; gap: .7rem; }
+.capa-muestra { width: 12px; height: 12px; border-radius: 4px; flex: none; background: var(--c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+.capa-datos { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.capa-datos b { font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.capa-datos small { color: var(--tinta-3); font-size: .74rem; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.capa-opacidad { display: flex; align-items: center; gap: .6rem; font: 400 .7rem var(--f-mono);
+  color: var(--tinta-3); }
+.capas-vacio { text-align: center; padding: 1rem .5rem; color: var(--tinta-3); font-size: .86rem; }
+.capas-vacio .icono { display: block; margin: 0 auto .4rem; }
+
+/* controles propios de Leaflet */
+.leaflet-container { font-family: var(--f-texto); }
+.leaflet-control-zoom { border: 1px solid var(--linea) !important; border-radius: 12px !important;
+  overflow: hidden; box-shadow: var(--sombra-1) !important; }
+.leaflet-control-zoom a { background: var(--superficie) !important; color: var(--tinta) !important;
+  border-bottom-color: var(--linea) !important; width: 36px !important; height: 36px !important;
+  line-height: 36px !important; }
+.leaflet-control-zoom a:hover { background: var(--superficie-2) !important; }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--superficie) 85%, transparent) !important;
+  color: var(--tinta-2) !important; border-radius: 8px 0 0 0; font-size: .7rem; }
+.leaflet-control-attribution a { color: var(--marca) !important; }
+.leaflet-tooltip { background: var(--riel); color: #eaf3f0; border: 0; border-radius: 8px;
+  box-shadow: var(--sombra-1); font: 500 .8rem var(--f-texto); padding: .35rem .6rem; }
+.leaflet-tooltip::before { display: none; }
+
+/* popup */
+.leaflet-popup-content-wrapper { background: var(--superficie); color: var(--tinta);
+  border-radius: 16px; box-shadow: var(--sombra-2); border: 1px solid var(--linea); padding: 0; }
+.leaflet-popup-tip { background: var(--superficie); }
+.leaflet-popup-content { margin: 0; width: 290px !important; font-size: .88rem; line-height: 1.45; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--tinta-3); top: 8px; right: 8px; }
+.punto-info { display: grid; gap: .8rem; padding: 1rem 1.1rem 1.1rem; }
+.punto-coords { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.punto-coords code { font: 500 .84rem var(--f-mono); }
+.punto-capas { display: grid; gap: .45rem; max-height: 170px; overflow: auto; }
+.punto-capa { display: grid; gap: .15rem; padding: .5rem .65rem; border-radius: 9px;
+  background: var(--superficie-2); border-left: 3px solid var(--marca); }
+.punto-capa b { font-size: .84rem; }
+.punto-capa small { color: var(--tinta-2); font-size: .78rem; white-space: pre-line; }
+.punto-nota { color: var(--tinta-3); font-size: .84rem; }
+.feature-titulo { padding: 1rem 1.1rem .2rem; font-family: var(--f-display); font-weight: 600;
+  font-size: 1.05rem; }
+.feature-texto { padding: 0 1.1rem 1.1rem; color: var(--tinta-2); white-space: pre-line; font-size: .86rem; }
+
+/* alfiler de la ubicación elegida */
+.pin span { display: block; width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
+  background: var(--acento); transform: rotate(-45deg); border: 3px solid #fff;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .4); position: relative; }
+.pin span::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #fff; }
+
+@media (max-width: 960px) {
+  .mapa-capas { top: auto; bottom: 1rem; right: 1rem; max-height: 46%; }
+}

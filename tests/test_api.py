@@ -19,7 +19,7 @@ def entorno(tmp_path, monkeypatch, kml_minimo):
     monkeypatch.setattr(clientes, "CANTIDAD_DEMO", 20)
     kml_path = tmp_path / "zonas.kml"
     kml_path.write_text(kml_minimo, encoding="utf-8")
-    estado = {"archivo": str(kml_path), "guardar": True, "abiertos": []}
+    estado = {"archivo": str(kml_path), "guardar": True, "abiertos": [], "navegador": []}
 
     def elegir_guardado(nombre):
         return str(tmp_path / nombre) if estado["guardar"] else None
@@ -31,6 +31,7 @@ def entorno(tmp_path, monkeypatch, kml_minimo):
         abrir_archivo=estado["abiertos"].append,
         descargar=lambda url: kml_minimo.encode("utf-8"),
         buscador=_BuscadorFalso(),
+        abrir_navegador=estado["navegador"].append,
     )
     estado["api"] = api
     return estado
@@ -229,3 +230,77 @@ def test_solo_los_metodos_son_publicos(api):
     assert publicos
     assert all(callable(getattr(api, n)) for n in publicos)
     assert not {"conn", "usuario", "lock", "ventana"} & set(publicos)
+
+
+def test_abrir_enlace_solo_acepta_la_lista_permitida(entorno, sesion):
+    assert sesion.abrir_enlace("https://www.openstreetmap.org/copyright")["ok"] is True
+    assert entorno["navegador"] == ["https://www.openstreetmap.org/copyright"]
+    for url in (
+        "https://evil.com/",
+        "http://www.openstreetmap.org/copyright",
+        "https://www.openstreetmap.org.evil.com/",
+        "file:///c:/windows/system32/calc.exe",
+        "",
+    ):
+        assert sesion.abrir_enlace(url)["ok"] is False
+    assert len(entorno["navegador"]) == 1
+
+
+def test_capas_en_punto_incluye_la_descripcion(sesion):
+    sesion.mapa_importar_archivo()
+    punto = sesion.mapa_en_punto(-12.04, -77.03)["data"][0]
+    assert set(punto) == {"capa_id", "capa", "nombre", "descripcion"}
+
+
+class _VentanaFalsa:
+    """Imita Window.create_file_dialog, incluida la validacion de filtros de pywebview."""
+
+    def __init__(self, respuesta):
+        self.respuesta = respuesta
+        self.llamadas = []
+
+    def create_file_dialog(self, dialog_type=10, directory="", allow_multiple=False,
+                           save_filename="", file_types=()):
+        from webview.util import parse_file_type
+
+        for filtro in file_types:
+            parse_file_type(filtro)  # lanza ValueError si el filtro no es valido
+        self.llamadas.append((dialog_type, save_filename, tuple(file_types)))
+        return self.respuesta
+
+
+@pytest.fixture
+def api_con_dialogos(tmp_path, monkeypatch):
+    monkeypatch.setattr(clientes, "CANTIDAD_DEMO", 20)
+    return Api(tmp_path / "dialogos.db")
+
+
+def test_dialogo_abrir_usa_un_filtro_valido_y_devuelve_la_ruta(api_con_dialogos):
+    ventana = _VentanaFalsa(("C:/mapas/lima.kmz",))
+    api_con_dialogos._asignar_ventana(ventana)
+    assert api_con_dialogos._dialogo_abrir() == "C:/mapas/lima.kmz"
+    assert "*.kmz" in ventana.llamadas[0][2][0]
+
+
+def test_dialogo_abrir_cancelado(api_con_dialogos):
+    api_con_dialogos._asignar_ventana(_VentanaFalsa(None))
+    assert api_con_dialogos._dialogo_abrir() is None
+
+
+@pytest.mark.parametrize(
+    ("respuesta", "esperada"),
+    [(("C:/info/me.pdf",), "C:/info/me.pdf"), ("C:/info/me", "C:/info/me.pdf"),
+     (("C:/info/me.PDF",), "C:/info/me.PDF"), (None, None), ((), None)],
+)
+def test_dialogo_guardar_normaliza_la_ruta(api_con_dialogos, respuesta, esperada):
+    ventana = _VentanaFalsa(respuesta)
+    api_con_dialogos._asignar_ventana(ventana)
+    assert api_con_dialogos._dialogo_guardar("informe_2026-11-01.pdf") == esperada
+    assert ventana.llamadas[0][1] == "informe_2026-11-01.pdf"
+
+
+def test_los_dialogos_sin_ventana_explican_el_problema(api_con_dialogos):
+    from validator_app.models.errors import ValidationError
+
+    with pytest.raises(ValidationError, match="escritorio"):
+        api_con_dialogos._dialogo_abrir()

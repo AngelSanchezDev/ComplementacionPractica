@@ -1,1 +1,1 @@
-"""Capa de Vista: ventanas y widgets CustomTkinter. No conocen al Modelo."""
+"""Capa de Vista. La interfaz vive en validator_app/web (HTML/CSS/JS); aqui solo el PDF."""

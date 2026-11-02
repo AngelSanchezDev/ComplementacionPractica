@@ -115,6 +115,7 @@ def capas_en_punto(conn: sqlite3.Connection, lat: float, lon: float) -> list[dic
                         "capa_id": fila["id"],
                         "capa": fila["nombre"],
                         "nombre": feature["properties"].get("nombre", ""),
+                        "descripcion": feature["properties"].get("descripcion", ""),
                     }
                 )
     return resultado

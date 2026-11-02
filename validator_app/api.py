@@ -11,9 +11,11 @@ import logging
 import os
 import sqlite3
 import threading
+import webbrowser
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 from validator_app.controllers.clientes_controller import ClientesController
 from validator_app.controllers.consultas_controller import ConsultasController
@@ -31,6 +33,7 @@ log = logging.getLogger("validator_app.api")
 MAX_FILAS_CLIENTES = 200
 MAX_FILAS_HISTORIAL = 500
 SOLO_ESCRITORIO = "Esta acción solo está disponible en la aplicación de escritorio."
+ENLACES_PERMITIDOS = ("www.openstreetmap.org", "openstreetmap.org", "leafletjs.com")
 
 
 def _texto(valor: Any) -> str:
@@ -59,6 +62,7 @@ class Api:
         abrir_archivo: Callable[[str], None] | None = None,
         descargar: Callable[[str], bytes] | None = None,
         buscador: Any = None,
+        abrir_navegador: Callable[[str], Any] | None = None,
     ):
         """Los parametros opcionales permiten sustituir dialogos, red y apertura de archivos
         (pruebas y servidor de desarrollo); por defecto se usan los reales."""
@@ -71,6 +75,7 @@ class Api:
         self._abrir_archivo = abrir_archivo or _abrir_con_el_sistema
         self._descargar = descargar or mymaps.descargar
         self._buscador = buscador
+        self._abrir_navegador = abrir_navegador or webbrowser.open
 
     # ---------- infraestructura (no expuesta a JS) ----------
     def _asignar_ventana(self, ventana: Any) -> None:
@@ -110,7 +115,7 @@ class Api:
         import webview
 
         elegido = self._ventana_activa().create_file_dialog(
-            webview.FileDialog.OPEN, file_types=("Mapas KMZ/KML (*.kmz;*.kml)",)
+            webview.FileDialog.OPEN, file_types=("Mapas KMZ y KML (*.kmz;*.kml)",)
         )
         return elegido[0] if elegido else None
 
@@ -253,6 +258,18 @@ class Api:
                 ) from None
             self._abrir_archivo(ruta)
             return {"ruta": ruta, "filas": filas}
+
+        return self._ejecutar(accion)
+
+    # ---------- enlaces externos ----------
+    def abrir_enlace(self, url: str) -> dict[str, Any]:
+        """Abre en el navegador del sistema un enlace de la lista permitida (atribuciones)."""
+
+        def accion():
+            partes = urlparse(_texto(url))
+            if partes.scheme != "https" or partes.hostname not in ENLACES_PERMITIDOS:
+                raise ValidationError("Ese enlace no está permitido.")
+            self._abrir_navegador(partes.geturl())
 
         return self._ejecutar(accion)
 

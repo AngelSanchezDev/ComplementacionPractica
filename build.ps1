@@ -1,4 +1,4 @@
-# build.ps1 - empaqueta la app con PyInstaller en un solo .exe
+# build.ps1 - empaqueta la app con PyInstaller en un solo .exe y lo comprime en un .zip
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
@@ -8,8 +8,12 @@ if (-not (Test-Path $python)) {
     $python = "python"
 }
 
+# La interfaz (HTML/CSS/JS, Leaflet y fuentes) viaja dentro del .exe. tkinter ya no se usa:
+# se excluye porque matplotlib intentaria incluirlo.
 & $python -m PyInstaller --clean --noconfirm --onefile --windowed `
-    --collect-data customtkinter --name "JSConnect-Win-Coverage" main.py
+    --add-data "validator_app\web;validator_app\web" `
+    --exclude-module tkinter `
+    --name "JSConnect-Win-Coverage" main.py
 if ($LASTEXITCODE -ne 0) {
     throw "No se pudo construir el ejecutable."
 }
