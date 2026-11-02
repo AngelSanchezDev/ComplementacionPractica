@@ -16,3 +16,10 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ""
 Write-Host "Listo: dist\JSConnect-Win-Coverage.exe"
+
+# El .zip es lo que se envia (WhatsApp, correo): evita que el exe sea bloqueado o abierto
+# desde una carpeta temporal.
+$zip = Join-Path $root "dist\JSConnect-Win-Coverage.zip"
+if (Test-Path $zip) { Remove-Item $zip }
+Compress-Archive -Path (Join-Path $root "dist\JSConnect-Win-Coverage.exe") -DestinationPath $zip
+Write-Host "Listo: dist\JSConnect-Win-Coverage.zip"

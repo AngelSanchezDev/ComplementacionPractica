@@ -93,7 +93,30 @@ explicación breve, el SQL exacto y, al presionar **Ejecutar**, el resultado
 en una tabla. El detalle de cada consulta está en
 [`docs/base-de-datos.md`](base-de-datos.md).
 
-## 7. Otras opciones
+## 7. Reportes e informes
+
+Menú lateral, opción **Reportes**. Genera un documento **PDF** a elección del
+usuario. La diferencia entre ambos: el *reporte* presenta datos directos
+(tablas), mientras que el *informe* añade un gráfico y conclusiones calculadas a
+partir de los datos.
+
+1. Elige el **documento** en el menú desplegable:
+   - **Reporte de clientes por riesgo:** lista de clientes con su score y nivel de
+     riesgo. Opcionalmente se filtra por un nivel de riesgo.
+   - **Reporte de validaciones:** las validaciones del usuario con sesión abierta
+     entre dos fechas (`AAAA-MM-DD`, ambas inclusive; por defecto, los últimos 30 días).
+   - **Informe ejecutivo de cartera:** introducción, tabla y gráfico por nivel de
+     riesgo, conclusiones con una recomendación y un anexo con los rangos de riesgo.
+2. Ajusta los filtros que aparecen (cambian según el documento).
+3. Presiona **Generar PDF**, elige dónde guardarlo y el archivo se abre para
+   revisarlo o imprimirlo.
+
+Si no hay datos para los filtros elegidos, o una fecha no es válida, aparece un
+mensaje en rojo y no se crea el archivo. Si el PDF ya está abierto en otro
+programa, hay que cerrarlo antes de volver a guardarlo con el mismo nombre.
+Ejemplos de salida en [`docs/ejemplos/`](ejemplos/).
+
+## 8. Otras opciones
 
 - **Modo oscuro:** interruptor en la parte inferior del menú lateral.
 - **Cerrar sesión:** vuelve a la pantalla de login sin cerrar la aplicación.

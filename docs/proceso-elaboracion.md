@@ -179,3 +179,34 @@ CustomTkinter. Queda como aviso para cualquier widget nuevo que herede de un
 widget de CustomTkinter: evitar nombres de atributo genéricos como `_canvas`,
 `_frame` o `_label` que puedan chocar con la implementación interna de la
 librería.
+
+## Etapa 8 — Reportes e informes en PDF y distribución
+
+Por pedido de la sesión sobre reportes y distribución de aplicaciones, se añadió
+una sección de reportes y se documentó cómo se entrega el `.exe`.
+
+- **Pantalla Reportes (menú lateral):** el usuario elige entre un *reporte de
+  clientes por riesgo*, un *reporte de validaciones* por rango de fechas y un
+  *informe ejecutivo*. La diferencia sigue la teoría del curso: el reporte
+  expone datos; el informe añade desarrollo, gráfico, conclusiones y anexo.
+- **Capas:** `models/reportes.py` consulta y calcula (sin PDF ni Tk),
+  `views/reportes_pdf.py` dibuja el PDF con reportlab (el gráfico usa matplotlib
+  con el backend Agg, a un PNG en memoria), `controllers/reportes_controller.py`
+  valida las fechas y orquesta, y `views/reportes_view.py` es la pantalla.
+- **Conclusiones:** se generan con reglas fijas sobre los datos (nivel
+  predominante, porcentaje en riesgo Alto o Muy Alto, y una recomendación según
+  umbrales de 20 % y 40 %). No usan inteligencia artificial ni internet.
+- **Persistencia:** no hizo falta tocarla. La base `datos/jsconnect.db` ya se
+  creaba sola junto al `.exe` en el primer arranque, así que el historial se
+  conserva al cerrar. Lo que sí se documentó es cómo evitar que se pierda.
+- **Distribución:** `build.ps1` ahora también genera un `.zip` con el `.exe`, y
+  `docs/distribucion.md` describe plataforma, publicación independiente, envío
+  por WhatsApp y pasos para quien lo recibe.
+
+**Problema encontrado:** en el informe, el título "Anexo" quedaba al pie de una
+página y su tabla en la siguiente. **Solución:** agrupar título y tabla con
+`KeepTogether` de reportlab para que pasen juntos a la página siguiente.
+
+**Verificación:** las pruebas pasan de 83 a 100, el PDF se revisó convertido a
+imagen (tildes, ñ y gráfico), y se comprobó que el `.exe` extraído del `.zip`
+crea y reutiliza la base, y que reportlab funciona dentro del binario empaquetado.

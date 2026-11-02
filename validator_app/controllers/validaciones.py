@@ -7,6 +7,7 @@ manejar un unico tipo de excepcion.
 """
 
 import re
+from datetime import datetime
 
 
 def parse_coordenadas(texto: str):
@@ -54,3 +55,20 @@ def validar_nombre(texto: str) -> str:
     if not re.fullmatch(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+", nombre):
         raise ValueError("El nombre solo puede tener letras y espacios")
     return nombre
+
+
+def parse_fecha(texto: str) -> str:
+    """Devuelve la fecha limpia si tiene formato AAAA-MM-DD y existe en el calendario."""
+    t = texto.strip()
+    try:
+        return datetime.strptime(t, "%Y-%m-%d").strftime("%Y-%m-%d")
+    except ValueError:
+        raise ValueError("La fecha debe tener formato AAAA-MM-DD (ej: 2026-10-31)") from None
+
+
+def validar_rango_fechas(desde: str, hasta: str) -> tuple[str, str]:
+    """Valida ambas fechas y que `desde` no sea posterior a `hasta`."""
+    d, h = parse_fecha(desde), parse_fecha(hasta)
+    if d > h:
+        raise ValueError("La fecha 'desde' no puede ser posterior a la fecha 'hasta'")
+    return d, h

@@ -9,6 +9,7 @@ from validator_app.controllers.consultas_controller import ConsultasController
 from validator_app.controllers.dashboard_controller import DashboardController
 from validator_app.controllers.historial_controller import HistorialController
 from validator_app.controllers.login_controller import LoginController
+from validator_app.controllers.reportes_controller import ReportesController
 from validator_app.controllers.validar_controller import ValidarController
 from validator_app.models import database
 from validator_app.views import theme
@@ -17,6 +18,7 @@ from validator_app.views.consultas_view import ConsultasView
 from validator_app.views.dashboard_view import DashboardView
 from validator_app.views.historial_view import HistorialView
 from validator_app.views.login_view import LoginFrame
+from validator_app.views.reportes_view import ReportesView
 from validator_app.views.validar_view import ValidarView
 
 
@@ -83,6 +85,7 @@ class App(ctk.CTk):
             ("Clientes", self._mostrar_vista_clientes),
             ("Historial", self._mostrar_vista_historial),
             ("Consultas SQL", self._mostrar_vista_consultas),
+            ("Reportes", self._mostrar_vista_reportes),
         )
         for texto, comando in botones_nav:
             ctk.CTkButton(
@@ -150,6 +153,13 @@ class App(ctk.CTk):
         self._limpiar_contenedor()
         controller = ConsultasController(self.conn)
         vista = ConsultasView(self.contenedor, controller)
+        vista.grid(row=0, column=0, sticky="nsew")
+        self.vista_actual = vista
+
+    def _mostrar_vista_reportes(self):
+        self._limpiar_contenedor()
+        controller = ReportesController(self.conn, self.usuario)
+        vista = ReportesView(self.contenedor, controller)
         vista.grid(row=0, column=0, sticky="nsew")
         self.vista_actual = vista
 
