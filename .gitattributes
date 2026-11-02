@@ -1,3 +1,5 @@
 *.pdf binary
 *.png binary
 *.zip binary
+*.kmz binary
+*.woff2 binary

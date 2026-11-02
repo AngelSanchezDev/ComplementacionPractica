@@ -2,9 +2,10 @@
 
 ## Plataforma elegida
 
-**Windows de 64 bits (escritorio).** La aplicación está hecha en Python con
-CustomTkinter, y se distribuye como **un solo archivo `.exe`** que no necesita
-instalar Python ni ninguna librería: todo va dentro del ejecutable.
+**Windows de 64 bits (escritorio).** La aplicación está hecha en Python, con una interfaz
+web (HTML, CSS y JavaScript) que se muestra en una ventana de escritorio, y se distribuye como
+**un solo archivo `.exe`** que no necesita instalar Python ni ninguna librería: todo va dentro
+del ejecutable.
 
 En la terminología del curso (.NET), esto equivale a una **publicación
 independiente** (`dotnet publish -r win-x64 --self-contained true`): el
@@ -14,9 +15,14 @@ preinstalado. La alternativa, la publicación *dependiente de la plataforma*,
 exigiría instalar Python en cada PC y se descartó por ser más difícil de
 entregar a un usuario común.
 
-**Dependencias nativas:** CustomTkinter usa Tkinter y la API de Windows, y el
-`.exe` se compila para `win-x64`. Por eso **solo corre en Windows**; para Linux o
-macOS habría que compilar un ejecutable distinto en cada sistema.
+**Dependencias nativas:** la interfaz se muestra con **Microsoft Edge WebView2**, que es
+parte de Windows, y el `.exe` se compila para `win-x64`. Por eso **solo corre en Windows**;
+para Linux o macOS habría que compilar un ejecutable distinto en cada sistema.
+
+**Requisito en la PC que lo recibe:** WebView2. Viene incluido en **Windows 11** y en casi todo
+**Windows 10** actualizado. Si falta, la aplicación no falla en silencio: muestra un mensaje
+de Windows con el enlace de descarga
+(<https://developer.microsoft.com/microsoft-edge/webview2/>).
 
 ## Cómo se genera el ejecutable
 
@@ -30,14 +36,14 @@ El script produce dos archivos en `dist\`:
 
 | Archivo | Tamaño aprox. | Para qué sirve |
 |---|---|---|
-| `JSConnect-Win-Coverage.exe` | 40 MB | el ejecutable |
-| `JSConnect-Win-Coverage.zip` | 40 MB | **lo que se envía** (contiene el `.exe`) |
+| `JSConnect-Win-Coverage.exe` | 42 MB | el ejecutable |
+| `JSConnect-Win-Coverage.zip` | 41 MB | **lo que se envía** (contiene el `.exe`) |
 
 ## Cómo se entrega
 
 Se envía el **`.zip`** por WhatsApp, correo o memoria USB. En WhatsApp debe
 mandarse **como documento** (clip → Documento), no como foto ni video. El límite
-de WhatsApp para documentos es de 2 GB, muy por encima de los 40 MB del archivo.
+de WhatsApp para documentos es de 2 GB, muy por encima de los 41 MB del archivo.
 
 Se envía comprimido porque muchos servicios de mensajería y correo bloquean o
 alteran los archivos `.exe` sueltos.
@@ -71,9 +77,21 @@ carpeta `datos\`. Para empezar de cero, se borra esa carpeta.
 
 ## Verificación realizada
 
-- Se extrajo el `.zip` en una carpeta limpia y se abrió el `.exe`: se creó
-  `datos\jsconnect.db` (unos 124 KB) y un segundo arranque reutilizó el mismo
-  archivo, sin recrearlo.
-- Un ejecutable de prueba, compilado con las mismas opciones, generó el reporte y el
-  informe en PDF desde dentro del binario empaquetado, sin errores.
-- No se probó el envío real por WhatsApp ni el aviso de SmartScreen en otra PC.
+Se probó el `.exe` real, extraído del `.zip` en una carpeta limpia y sin ninguna variable de
+entorno, conectando un navegador automatizado a su ventana de WebView2:
+
+- el puente entre la interfaz y Python funciona; las fuentes locales y la política de
+  contenido (CSP) están activas;
+- los tiles de OpenStreetMap cargan dentro de la ventana;
+- el diálogo nativo de Windows para abrir archivos se abre; cancelarlo no rompe nada, y
+  elegir `docs/ejemplos/lima-demo.kmz` importa sus tres capas;
+- se creó `datos\jsconnect.db`, `datos\app.log` y el perfil de WebView2 `datos\webview\`,
+  todos junto al `.exe`;
+- tras cerrar y volver a abrir la aplicación se conservaron las capas, el historial de
+  validaciones y el tema elegido;
+- un ejecutable de prueba, compilado con las mismas opciones, generó el reporte y el informe
+  en PDF desde dentro del binario empaquetado.
+
+**No se pudo probar:** el envío real por WhatsApp, el aviso de SmartScreen en otra PC, una
+PC sin WebView2, ni la descarga de un mapa privado de My Maps (solo se probó con descargas
+simuladas).

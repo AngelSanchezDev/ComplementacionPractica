@@ -210,3 +210,48 @@ página y su tabla en la siguiente. **Solución:** agrupar título y tabla con
 **Verificación:** las pruebas pasan de 83 a 100, el PDF se revisó convertido a
 imagen (tildes, ñ y gráfico), y se comprobó que el `.exe` extraído del `.zip`
 crea y reutiliza la base, y que reportlab funciona dentro del binario empaquetado.
+
+## Etapa 9 — Interfaz web y mapa de Perú con capas KMZ/My Maps
+
+El proyecto original tenía un mapa con capas y una interfaz más cuidada; este proyecto
+escolar quedaba muy por debajo. Se decidió acercarlo sin perder su tamaño explicable.
+
+- **De CustomTkinter a una interfaz web.** Tkinter no tiene transparencia (los polígonos de
+  un mapa quedan con relleno punteado) y su aspecto es clásico. La interfaz pasó a **HTML,
+  CSS y JavaScript** dentro de una ventana de escritorio de **pywebview**, que usa el WebView2
+  de Windows. Python se quedó con lo que ya funcionaba: modelos, controladores, SQLite,
+  validaciones y PDF. Entre ambos hay una sola clase, `api.py`, cuyos métodos devuelven siempre
+  `{ok, data}` o `{ok, error}`.
+- **Antes de reescribir, una prueba de viabilidad**: un `.exe` mínimo con pywebview, Leaflet y
+  un tile real de OpenStreetMap, para despejar tres dudas (pythonnet dentro de PyInstaller, el
+  `Referer` que exige OSM y el peso del ejecutable). Salió bien en los dos modos de carga.
+- **Mapa limitado a Perú.** Un solo rectángulo (`PERU_BBOX`) alimenta el mapa y la búsqueda.
+  Se verificó con tráfico real: ningún tile pedido quedó fuera de Perú.
+- **Capas desde KMZ/KML y My Maps.** `kml.py` convierte cada carpeta en una capa GeoJSON;
+  `mymaps.py` descarga el mapa desde una dirección canónica construida a partir del `mid`.
+  Las capas se guardan en SQLite (esquema v3). Ver [`mapa.md`](mapa.md).
+- **Un KML ajeno es entrada no confiable**: se lee con `defusedxml`, se rechazan `DOCTYPE` y
+  `ENTITY`, se limita el tamaño (también descomprimido), las descripciones se muestran solo
+  como texto y las redirecciones solo pueden ir a hosts de Google.
+- **Interfaz con identidad propia**: tema "papel de atlas" (claro) y "carta nocturna"
+  (oscuro), curvas de nivel como textura, y las fuentes Fraunces, Instrument Sans y JetBrains
+  Mono incluidas en local para que funcione sin internet.
+
+**Problemas encontrados**
+
+1. *El globo del mapa decía "Aún no hay capas" aunque el punto sí estaba dentro de una.* Se
+   abría el punto inicial antes de que terminaran de cargarse las capas, y el mensaje se
+   decidía mirando una variable que aún estaba vacía. **Solución:** cargar las capas primero y
+   decidir el mensaje según la respuesta del servidor.
+2. *Los puntos de color de los filtros de Clientes salían enormes.* La clase `.punto` del
+   globo del mapa chocaba con la del chip. **Solución:** renombrarla a `.punto-info`.
+3. *El diálogo para abrir archivos no se abría en la aplicación real*, aunque las pruebas
+   pasaban: pywebview solo acepta letras, números y espacios en la descripción del filtro, y
+   el mío llevaba una barra («KMZ/KML»). Las pruebas con un diálogo simulado no lo detectaron;
+   la prueba con la aplicación real, sí. **Solución:** «Mapas KMZ y KML», y pruebas nuevas que
+   usan el mismo validador de pywebview.
+
+**Verificación:** 227 pruebas automáticas, una prueba de extremo a extremo con un navegador
+sobre el servidor de desarrollo (`tools/dev_server.py`) y otra contra la aplicación real y el
+`.exe` empaquetado, conectada por depuración remota al WebView2, incluidos los diálogos
+nativos de Windows.

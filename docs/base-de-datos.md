@@ -43,6 +43,14 @@ erDiagram
         integer score
         text fecha
     }
+    capas_mapa {
+        integer id PK
+        text nombre
+        text origen
+        text geojson
+        integer visible "0 o 1"
+        text creada
+    }
 ```
 
 La relación entre `clientes`/`consultas` y `rangos_riesgo` no es una clave
@@ -105,6 +113,22 @@ El historial de validaciones hechas por cada usuario.
 | `cobertura` | TEXT NOT NULL | Resultado de cobertura ("SI"). |
 | `score` | INTEGER | Score encontrado, o `NULL` si el DNI no estaba registrado. |
 | `fecha` | TEXT | Fecha y hora local, puesta automáticamente por SQLite. |
+
+### `capas_mapa`
+Las capas del mapa, importadas de un archivo KMZ/KML o de Google My Maps. No se relaciona
+con las demás tablas.
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| `id` | INTEGER PK | Identificador interno. |
+| `nombre` | TEXT NOT NULL | Nombre de la capa (la carpeta del KML de la que viene). |
+| `origen` | TEXT NOT NULL | Nombre del archivo o `My Maps <id>`. Volver a importar el mismo origen **reemplaza** sus capas. |
+| `geojson` | TEXT NOT NULL | La capa como GeoJSON: puntos, líneas y polígonos con su estilo. |
+| `visible` | INTEGER NOT NULL | `1` si la capa se muestra en el mapa, `0` si está oculta (`CHECK`). |
+| `creada` | TEXT | Fecha y hora local de la importación, puesta por SQLite. |
+
+El esquema de la base está en la versión 3 (`PRAGMA user_version`); la tabla se crea sola
+al abrir una base antigua.
 
 ## Consultas de ejemplo
 
