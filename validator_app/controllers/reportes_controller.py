@@ -31,6 +31,8 @@ class ReportesController:
         return [r["riesgo"] for r in riesgo.rangos_riesgo(self.conn)]
 
     def nombre_sugerido(self, clave: str) -> str:
+        if clave not in DOCUMENTOS:
+            raise ValidationError(f"Documento '{clave}' no existe.")
         return f"{clave}_{date.today():%Y-%m-%d}.pdf"
 
     def generar(
