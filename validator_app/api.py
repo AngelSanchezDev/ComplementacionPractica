@@ -27,6 +27,7 @@ from validator_app.controllers.reportes_controller import ReportesController
 from validator_app.controllers.validar_controller import ValidarController
 from validator_app.models import database, mymaps, riesgo
 from validator_app.models.errors import APIError, LoginError, ValidationError
+from validator_app.models.geocodificacion import Buscador
 
 log = logging.getLogger("validator_app.api")
 
@@ -74,7 +75,9 @@ class Api:
         self._elegir_guardado = elegir_guardado or self._dialogo_guardar
         self._abrir_archivo = abrir_archivo or _abrir_con_el_sistema
         self._descargar = descargar or mymaps.descargar
-        self._buscador = buscador
+        # Un unico Buscador para toda la sesion: su espera de 1 solicitud por segundo
+        # (politica de Nominatim) solo funciona si no se crea uno nuevo en cada llamada.
+        self._buscador = buscador or Buscador()
         self._abrir_navegador = abrir_navegador or webbrowser.open
 
     # ---------- infraestructura (no expuesta a JS) ----------

@@ -42,6 +42,13 @@ def api(entorno):
     return entorno["api"]
 
 
+def test_api_reutiliza_un_unico_buscador(tmp_path, monkeypatch):
+    """Sin buscador inyectado, todas las busquedas comparten uno (limite de 1 solicitud/s)."""
+    monkeypatch.setattr(clientes, "CANTIDAD_DEMO", 20)
+    api = Api(tmp_path / "b.db")
+    assert api._mapa()._buscador is api._mapa()._buscador
+
+
 @pytest.fixture
 def sesion(api):
     assert api.iniciar_sesion("admin", "admin123")["ok"]

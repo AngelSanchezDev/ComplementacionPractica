@@ -1,7 +1,7 @@
 """Modelo: conexion, esquema completo y arranque de la base de datos SQLite.
 
 Es el unico modulo que conoce a todas las entidades: orquesta la migracion,
-la creacion de las 4 tablas y el sembrado de datos de ejemplo, en el orden
+la creacion de las 5 tablas y el sembrado de datos de ejemplo, en el orden
 correcto (usuarios antes que consultas, por la clave foranea).
 """
 

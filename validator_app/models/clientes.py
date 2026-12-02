@@ -205,11 +205,15 @@ def completar_migracion_v1(conn: sqlite3.Connection) -> None:
 
 
 def sembrar_demo(conn: sqlite3.Connection) -> None:
-    if conn.execute("SELECT COUNT(*) FROM clientes").fetchone()[0] == 0:
-        with conn:
-            conn.executemany(
-                "INSERT INTO clientes (dni, nombre, score) VALUES (?, ?, ?)", CLIENTES_DEMO
-            )
+    """Siembra los clientes de demostracion solo cuando la tabla esta vacia.
+
+    Asi los clientes que el usuario elimine desde la pantalla no reaparecen al reiniciar."""
+    if contar_clientes(conn) > 0:
+        return
+    with conn:
+        conn.executemany(
+            "INSERT INTO clientes (dni, nombre, score) VALUES (?, ?, ?)", CLIENTES_DEMO
+        )
     faltan = CANTIDAD_DEMO - contar_clientes(conn)
     if faltan > 0:
         generar_clientes(conn, faltan)

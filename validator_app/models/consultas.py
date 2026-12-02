@@ -72,7 +72,7 @@ CONSULTAS_CATALOGO: dict[str, dict[str, str]] = {
         "descripcion": (
             "Parte de rangos_riesgo (5 filas fijas) y cuenta clientes. Con "
             "LEFT JOIN, un nivel de riesgo sin ningun cliente igual aparece, "
-            "con total_clientes = 0; con INNER JOIN desaparaceria de la lista."
+            "con total_clientes = 0; con INNER JOIN desapareceria de la lista."
         ),
         "sql": (
             "SELECT r.riesgo, r.calificacion, COUNT(c.dni) AS total_clientes\n"

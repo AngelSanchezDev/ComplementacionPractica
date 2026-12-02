@@ -20,6 +20,7 @@ datos/
 .env
 *.local
 
-# Windows
+# Windows / Office
+~$*
 Thumbs.db
 Desktop.ini

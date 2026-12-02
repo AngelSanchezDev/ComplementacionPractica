@@ -103,6 +103,14 @@ def test_buscar_clientes_paginacion(conn):
     assert len(filas) == 5
 
 
+def test_sembrar_demo_no_repone_clientes_eliminados(conn):
+    total = clientes.contar_clientes(conn)
+    clientes.eliminar_cliente(conn, "12345678")
+    clientes.sembrar_demo(conn)
+    assert clientes.contar_clientes(conn) == total - 1
+    assert not clientes.existe_dni(conn, "12345678")
+
+
 def test_generar_clientes_es_determinista(tmp_path, monkeypatch):
     from validator_app.models import database
 
