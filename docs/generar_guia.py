@@ -652,7 +652,7 @@ def revision(g: Guia) -> None:
         ["Pruebas automáticas", "Listo", "229 pruebas pasan; ruff sin errores en el código de la aplicación."],
         ["Documentación técnica", "Listo", "README, manual de usuario, base de datos, mapa, distribución y esta guía."],
         ["Diagramas UML", "Listo", "14 diagramas UML + 5 de apoyo, con fuentes en docs/uml."],
-        ["Ejecutable y ZIP", "Pendiente", "Reconstruir con build.ps1 después de los últimos cambios de código y probar el .exe resultante antes de entregar."],
+        ["Ejecutable y ZIP", "Listo", "Reconstruidos con build.ps1 con los últimos cambios (dist/JSConnect-Win-Coverage.exe y .zip); el EXE arranca correctamente. Falta solo la prueba en otra PC (fila siguiente)."],
         ["Datos de portada (integrantes, instructor, fecha)", "Pendiente", "Completar en el README y en la portada de este documento."],
         ["Probar el EXE en otra PC", "Pendiente", "Probar en un Windows limpio (con y sin WebView2, y sin Internet) antes de la exposición."],
         ["Ensayar la demostración", "Pendiente", "Seguir la sección 13; llevar un plan B (capturas) por si falla Internet."],
