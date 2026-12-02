@@ -1,0 +1,20 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Diagrama de comunicación — validar (mensajes numerados)
+
+rectangle ":validar.js" as v
+rectangle ":Api" as a
+rectangle ":ValidarController" as c
+rectangle ":validaciones" as val
+rectangle ":models.consultas" as m
+database ":SQLite" as d
+
+v --> a : 1: validar(coords, dni)
+a --> c : 1.1: validar(texto_coords, texto_dni)
+c --> val : 1.1.1: parse_coordenadas(), validar_dni()
+c --> m : 1.1.2: validar(conn, usuario_id, lat, lon, dni)
+m --> d : 1.1.2.1: SELECT cliente + rango
+m --> d : 1.1.2.2: INSERT consultas
+a --> v : 2: {ok:true, data}
+@enduml

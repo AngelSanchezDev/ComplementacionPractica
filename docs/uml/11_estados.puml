@@ -1,0 +1,35 @@
+@startuml
+!include _estilo.iuml
+title Máquina de estados — sesión y navegación
+[*] --> SinSesion
+
+state "Sin sesión" as SinSesion
+state "Autenticando" as Aut
+state "Sesión activa" as Activa {
+  [*] --> Validar
+  state Validar
+  state Mapa
+  state Dashboard
+  state Clientes
+  state Historial
+  state "Consultas SQL" as Consultas
+  state Reportes
+  Validar --> Mapa : #/mapa
+  Mapa --> Validar : #/validar
+  Validar --> Dashboard : #/dashboard
+  Dashboard --> Clientes : clic en nivel
+  Clientes --> Historial : #/historial
+  Historial --> Consultas : #/consultas
+  Consultas --> Reportes : #/reportes
+}
+
+SinSesion --> Aut : iniciar_sesion(usuario, clave)
+Aut --> Activa : credenciales válidas
+Aut --> SinSesion : LoginError
+Activa --> SinSesion : cerrar_sesion()
+
+note right of SinSesion
+  Al abrir la app, app.js llama sesion():
+  si no hay usuario muestra el login.
+end note
+@enduml

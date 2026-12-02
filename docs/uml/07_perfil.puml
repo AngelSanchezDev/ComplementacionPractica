@@ -1,0 +1,41 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Perfil UML didáctico — estereotipos de las capas
+
+class "Component" as Component <<metaclass>>
+class "Class" as Class <<metaclass>>
+
+class "vista" as Vista <<stereotype>> {
+  tecnología : HTML/CSS/JS
+}
+class "puente" as Puente <<stereotype>> {
+  protocolo : pywebview JSON
+}
+class "controlador" as Ctrl <<stereotype>> {
+  valida entradas
+}
+class "modelo" as Modelo <<stereotype>> {
+  persistencia : SQLite
+}
+
+Vista --|> Component : <<extends>>
+Puente --|> Class : <<extends>>
+Ctrl --|> Class : <<extends>>
+Modelo --|> Class : <<extends>>
+
+class "login.js, validar.js, mapa.js..." as e1 <<vista>>
+class "Api" as e2 <<puente>>
+class "ValidarController, MapaController..." as e3 <<controlador>>
+class "clientes, consultas, capas_mapa..." as e4 <<modelo>>
+
+e1 ..> Vista : <<apply>>
+e2 ..> Puente : <<apply>>
+e3 ..> Ctrl : <<apply>>
+e4 ..> Modelo : <<apply>>
+
+note bottom of e4
+  Perfil local y didáctico: no existe un perfil UML
+  formal implementado en el código.
+end note
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+!include _estilo.iuml
+title Diagrama de secuencia — validar un cliente
+autonumber
+skinparam sequenceMessageAlign left
+
+actor Operador
+participant "validar.js" as js
+participant "api.js\n(pywebview)" as bridge
+participant "Api" as api
+participant "ValidarController" as vc
+participant "validaciones" as val
+participant "models.consultas /\nclientes" as mod
+database "SQLite" as db
+
+Operador -> js : lat, lon y DNI → "Validar"
+js -> bridge : llamar("validar", coords, dni)
+bridge -> api : window.pywebview.api.validar(...)
+activate api
+api -> api : _ejecutar(): ¿hay sesión? + RLock
+api -> vc : validar(texto_coordenadas, texto_dni)
+activate vc
+vc -> val : parse_coordenadas() y validar_dni()
+alt datos inválidos
+  val --> vc : ValueError
+  vc --> api : ValidationError
+  api --> bridge : {ok:false, error, codigo}
+  bridge --> js : ErrorApi
+  js --> Operador : mensaje de error
+else datos válidos
+  vc -> mod : validar(conn, usuario_id, lat, lon, dni)
+  activate mod
+  mod -> mod : validar_cobertura() → "SI" (simulada)
+  mod -> db : SELECT cliente + rango (JOIN BETWEEN)
+  db --> mod : nombre, score, riesgo | sin fila
+  mod -> db : INSERT INTO consultas
+  mod --> vc : resultado
+  deactivate mod
+  vc --> api : dict resultado
+  deactivate vc
+  api --> bridge : {ok:true, data}
+  deactivate api
+  bridge --> js : resultado
+  js --> Operador : cobertura + score coloreado
+end
+@enduml

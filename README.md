@@ -1,5 +1,13 @@
 # JSConnect Win Coverage — Proyecto escolar
 
+| | |
+|---|---|
+| **Institución** | SENATI |
+| **Proyecto** | Complementación práctica — proyecto final de fin de ciclo |
+| **Integrante(s)** | _(completar)_ |
+| **Instructor** | _(completar)_ |
+| **Fecha** | _(completar)_ |
+
 Aplicación de escritorio para Windows (Python + una interfaz web en HTML/CSS/JS dentro
 de una ventana de [pywebview](https://pywebview.flowrl.com)) que simula la validación de
 clientes de un proveedor de internet:
@@ -30,6 +38,16 @@ clientes de un proveedor de internet:
 
 Tiene tema **claro y oscuro**, y funciona sin internet salvo el mapa base (los tiles de
 OpenStreetMap), las capas de My Maps y la búsqueda de direcciones.
+
+## Limitaciones conocidas
+- La **cobertura es simulada** (siempre "SI"): no consulta a ningún proveedor real.
+- Un solo usuario a la vez y **sin roles**: cualquier usuario autenticado puede editar clientes
+  y capas del mapa. No hay pantalla para cambiar contraseñas ni limitar intentos de acceso.
+- El usuario de demostración `admin / admin123` se muestra a propósito; en un uso real habría
+  que quitarlo.
+- Las coordenadas se validan como latitud/longitud globales, no solo dentro de Perú.
+- El mapa base, My Maps y la búsqueda de direcciones necesitan Internet.
+- Solo Windows (requiere Edge WebView2).
 
 ## Rangos de riesgo
 
@@ -66,8 +84,9 @@ La primera vez se crea `datos/jsconnect.db` con datos de prueba:
 |---------|------------|
 | admin   | admin123   |
 
-...y **1 000 clientes** generados automáticamente (más 5 clientes fijos, entre
-ellos el DNI `12345678`), repartidos entre los cinco rangos de riesgo.
+...y **1 000 clientes** generados automáticamente (5 fijos, entre ellos el DNI
+`12345678`, más el resto aleatorio), repartidos entre los cinco rangos de riesgo. Se
+siembran solo cuando la tabla está vacía: los clientes que elimines no se vuelven a crear.
 
 Para usar otra base de datos, define la variable de entorno `JSCONNECT_DB` con
 su ruta. Para probar el mapa hay un archivo de demostración en
@@ -110,11 +129,21 @@ docs/
   manual-usuario.md                  guia de uso paso a paso
   mapa.md                            capas KMZ/KML, My Maps y limite a Peru
   distribucion.md                    como se distribuye la aplicacion (.exe)
+  guia-tecnica-y-exposicion.docx     guia Word: arquitectura, UML, pruebas y guion de exposicion
+  diagramas-interactivos.html        los 19 diagramas, navegables en el navegador
+  uml/                               fuentes PlantUML (.puml) y sus PNG/SVG; render.ps1 los regenera
+  capturas/                          capturas de pantalla de la aplicacion
+  generar_guia.py                    genera el .docx y el .html a partir de uml/ y capturas/
   ejemplos/                          PDF de ejemplo y un KMZ de demostracion
 build.ps1                            genera el .exe y el .zip con PyInstaller
 ```
 
 ## Documentación
+- [`docs/guia-tecnica-y-exposicion.docx`](docs/guia-tecnica-y-exposicion.docx) — guía
+  completa del proyecto (requisitos, arquitectura, base de datos, 14 diagramas UML,
+  seguridad, pruebas, limitaciones, revisión final y guion de exposición).
+- [`docs/diagramas-interactivos.html`](docs/diagramas-interactivos.html) — los diagramas
+  UML en el navegador (clic para ampliar).
 - [`docs/proceso-elaboracion.md`](docs/proceso-elaboracion.md) — cómo se
   construyó el proyecto, etapa por etapa.
 - [`docs/base-de-datos.md`](docs/base-de-datos.md) — diagrama
@@ -130,6 +159,9 @@ build.ps1                            genera el .exe y el .zip con PyInstaller
 - Lint: `ruff check .`
 - Probar la interfaz en un navegador: `python tools/dev_server.py` y abrir
   `http://127.0.0.1:8765/?dev=1`
+- Regenerar diagramas: `powershell -File docs\uml\render.ps1 -Jar <plantuml.jar>` (necesita
+  Java y [plantuml.jar](https://plantuml.com/download)); luego `python docs/generar_guia.py`
+  reconstruye el Word y el HTML.
 - Ejecutable y `.zip` para enviar: `powershell -ExecutionPolicy Bypass -File build.ps1`
 
 ## Créditos y licencias

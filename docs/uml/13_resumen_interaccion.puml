@@ -1,0 +1,30 @@
+@startuml
+!include _estilo.iuml
+title Resumen de interacción — recorrido de una sesión de uso
+skinparam ActivityBackgroundColor #E2F3F1
+start
+:ref sd Iniciar sesión;
+if (¿Credenciales válidas?) then (sí)
+  :ref sd Validar cliente;
+  fork
+    :ref sd Consultar mapa\n(importar capas, clic, búsqueda);
+  fork again
+    :ref sd Gestionar clientes (CRUD);
+  fork again
+    :ref sd Ver dashboard / historial /\nconsultas SQL;
+  end fork
+  if (¿Generar reporte?) then (sí)
+    :ref sd Generar reporte PDF;
+  else (no)
+  endif
+  :ref sd Cerrar sesión;
+else (no)
+  :Mostrar error de acceso;
+endif
+stop
+note right
+  Las actividades "ref" remiten a los diagramas
+  de secuencia y actividades de esta guía.
+  El orden entre módulos es libre para el operador.
+end note
+@enduml

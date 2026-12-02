@@ -1,0 +1,46 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Diagrama de componentes — JSConnect Win Coverage
+
+package "Interfaz web (HTML / CSS / JavaScript)" {
+  component "index.html + css/" as html
+  component "app.js (router)" as app
+  component "vistas/*.js" as vistas
+  component "api.js" as apijs
+  component "Leaflet (vendor)" as leaflet
+}
+
+component "pywebview\n(window.pywebview.api)" as pw
+component "ventana.py\n(WebView2)" as vent
+
+package "Python" {
+  component "api.py\nclase Api" as api
+  component "controllers/" as ctrl
+  component "models/" as mod
+  component "views/reportes_pdf.py\n(ReportLab + matplotlib)" as pdf
+}
+
+database "SQLite\ndatos/jsconnect.db" as db
+
+cloud "Servicios externos" {
+  component "OpenStreetMap\n(tiles)" as osm
+  component "Nominatim\n(búsqueda)" as nom
+  component "Google My Maps\n(KML)" as mm
+}
+
+html --> app
+app --> vistas
+vistas --> apijs
+vistas --> leaflet
+apijs --> pw : JSON
+vent ..> pw : crea ventana
+pw --> api
+api --> ctrl
+ctrl --> mod
+ctrl --> pdf
+mod --> db
+leaflet ..> osm : HTTPS
+mod ..> nom : HTTPS
+mod ..> mm : HTTPS
+@enduml

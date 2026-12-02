@@ -1,0 +1,22 @@
+@startuml
+!include _estilo.iuml
+title Arquitectura por capas (MVC + pywebview)
+skinparam rectangle {
+  RoundCorner 12
+}
+left to right direction
+
+rectangle "VISTA\nvalidator_app/web\nHTML · CSS · JavaScript" as V #E2F3F1
+rectangle "PUENTE\nvalidator_app/api.py\nclase Api (pywebview)" as P #FFF3D6
+rectangle "CONTROLADORES\nvalidator_app/controllers\nvalidan entradas" as C #E2F3F1
+rectangle "MODELOS\nvalidator_app/models\nreglas + SQL" as M #E2F3F1
+database "SQLite\ndatos/jsconnect.db" as D
+
+rectangle "main.py → ventana.py\nWebView2" as W #EEF3F3
+
+W -down-> V : abre index.html
+V -> P : window.pywebview.api\n(JSON)
+P -> C
+C -> M
+M -> D
+@enduml

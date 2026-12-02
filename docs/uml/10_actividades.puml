@@ -1,0 +1,36 @@
+@startuml
+!include _estilo.iuml
+title Diagrama de actividades — validar un cliente
+|Operador|
+start
+:Ingresa latitud, longitud y DNI;
+:Pulsa "Validar";
+|Interfaz (JS)|
+:Valida formato en el navegador (ayuda inmediata);
+|Api / Controlador|
+if (¿Hay sesión activa?) then (no)
+  :Error "Inicia sesión";
+  stop
+endif
+:Convierte coordenadas y exige DNI de 8 dígitos;
+if (¿Datos válidos?) then (no)
+  :Devuelve error de validación;
+  |Operador|
+  :Ve el mensaje y corrige;
+  stop
+else (sí)
+endif
+|Modelo / SQLite|
+:Cobertura simulada = "SI";
+:Busca el DNI en clientes;
+if (¿DNI registrado?) then (sí)
+  :Clasifica el score con rangos_riesgo;
+else (no)
+  :Score ausente;
+endif
+:Inserta la consulta en el historial;
+|Interfaz (JS)|
+:Muestra cobertura, nombre, score y nivel;
+|Operador|
+stop
+@enduml

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagramas · JSConnect Win Coverage</title>
+<style>
+:root{--teal:#0d7377;--osc:#12343b;--fondo:#f2f6f5}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:#172b32;background:var(--fondo);display:flex}
+nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:260px;flex:none;background:var(--osc);padding:1rem .6rem}
+nav h1{color:#fff;font-size:1rem;margin:.2rem .6rem 1rem}
+nav a{display:block;color:#cfe6e4;text-decoration:none;padding:.4rem .6rem;border-radius:8px;font-size:.9rem}
+nav a:hover,nav a:focus{background:var(--teal);color:#fff}
+main{flex:1;min-width:0;padding:1.5rem clamp(1rem,3vw,3rem)}
+header{margin-bottom:1rem} header h1{margin:0;color:var(--osc)}
+section{background:#fff;border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0;box-shadow:0 3px 16px #12343b18;scroll-margin-top:1rem}
+h2{margin:.1rem 0 .4rem;color:var(--teal)}
+.elems{font-size:.9rem;color:#455}
+.lienzo{overflow:auto;border:1px solid #dbe7e5;border-radius:10px;padding:.6rem;background:#fff}
+.lienzo img{max-width:100%;height:auto;cursor:zoom-in;display:block;margin:auto}
+.lienzo img.grande{max-width:none;cursor:zoom-out}
+@media (max-width:800px){body{display:block}nav{position:static;width:auto;height:auto}}
+</style></head><body>
+<nav><h1>JSConnect Win Coverage</h1>
+<a href="#d0">Arquitectura por capas</a>
+<a href="#d1">Diagrama de clases</a>
+<a href="#d2">Diagrama de objetos</a>
+<a href="#d3">Diagrama de componentes</a>
+<a href="#d4">Diagrama de despliegue</a>
+<a href="#d5">Diagrama de paquetes</a>
+<a href="#d6">Diagrama de estructura compuesta</a>
+<a href="#d7">Diagrama de perfil</a>
+<a href="#d8">Diagrama de casos de uso</a>
+<a href="#d9">Diagrama de secuencia</a>
+<a href="#d10">Diagrama de actividades</a>
+<a href="#d11">Diagrama de máquina de estados</a>
+<a href="#d12">Diagrama de comunicación</a>
+<a href="#d13">Diagrama de resumen de interacción</a>
+<a href="#d14">Diagrama de tiempos</a>
+<a href="#d15">Modelo entidad-relación</a>
+<a href="#d16">Inicio de la aplicación</a>
+<a href="#d17">Importación de capas del mapa</a>
+<a href="#d18">Construcción y distribución del EXE</a></nav>
+<main><header><h1>Diagramas del sistema</h1>
+<p>Haz clic en un diagrama para ampliarlo o reducirlo. Se generan con PlantUML desde docs/uml.</p></header>
+<section id="d0"><h2>Arquitectura por capas</h2><p>Vista web, puente Api, controladores, modelos y SQLite. ventana.py abre la vista dentro de WebView2 y JavaScript conversa con Python por window.pywebview.api.</p><div class="lienzo"><img src="uml/svg/00_arquitectura.svg" alt="Arquitectura por capas" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d1"><h2>Diagrama de clases</h2><p>Muestra la única clase que JavaScript puede invocar (Api), los ocho controladores, el buscador de direcciones y la jerarquía de errores. Api crea un controlador por llamada y devuelve siempre un sobre {ok, data} o {ok:false, error, codigo}. Los modelos son módulos de funciones, no clases, por eso no aparecen aquí.</p><p class="elems"><b>Elementos:</b> Api, LoginController, ValidarController, ClientesController, DashboardController, HistorialController, ConsultasController, MapaController, ReportesController, Buscador, APIError y sus tres subclases.</p><div class="lienzo"><img src="uml/svg/01_clases.svg" alt="Diagrama de clases" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d2"><h2>Diagrama de objetos</h2><p>Instantánea de una validación real con el DNI 12345678: la Api con la sesión del usuario admin, el controlador, la conexión SQLite y las filas que intervienen. El cliente, el rango y la consulta son filas proyectadas por SQL, no clases persistentes.</p><p class="elems"><b>Elementos:</b> api:Api, validador:ValidarController, conn:Connection, filas de clientes, rangos_riesgo y consultas.</p><div class="lienzo"><img src="uml/svg/02_objetos.svg" alt="Diagrama de objetos" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d3"><h2>Diagrama de componentes</h2><p>Separa la interfaz web (HTML/CSS/JavaScript y Leaflet), el puente pywebview, el código Python (api, controllers, models, views), la base SQLite y los servicios externos de mapas. Los servicios externos solo se usan para el mapa base, la búsqueda de direcciones y My Maps.</p><p class="elems"><b>Elementos:</b> Interfaz web, pywebview, api.py, controllers, models, reportes PDF, SQLite, OpenStreetMap, Nominatim, Google My Maps.</p><div class="lienzo"><img src="uml/svg/03_componentes.svg" alt="Diagrama de componentes" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d4"><h2>Diagrama de despliegue</h2><p>Representa el equipo Windows del usuario final: el EXE de PyInstaller (con intérprete, bibliotecas y la carpeta web), el runtime de WebView2 instalado en el sistema y la carpeta datos/ junto al EXE con la base, el log y el perfil del navegador embebido. WebView2 no viaja dentro del EXE.</p><p class="elems"><b>Elementos:</b> PC Windows, JSConnect-Win-Coverage.exe, WebView2, datos/ (jsconnect.db, app.log, webview/), Internet.</p><div class="lienzo"><img src="uml/svg/04_despliegue.svg" alt="Diagrama de despliegue" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d5"><h2>Diagrama de paquetes</h2><p>Organización del código y sus dependencias: la vista web usa la Api; la Api usa controladores; los controladores usan modelos y las vistas PDF. tools y tests dependen del código de la aplicación; build.ps1 empaqueta la carpeta web.</p><p class="elems"><b>Elementos:</b> validator_app (web, api, controllers, models, views, ventana), tools, tests, build.ps1.</p><div class="lienzo"><img src="uml/svg/05_paquetes.svg" alt="Diagrama de paquetes" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d6"><h2>Diagrama de estructura compuesta</h2><p>Vista interna de la clase Api: el puerto de entrada que recibe las llamadas de JavaScript, el método _ejecutar (sesión, candado y sobre de respuesta), el estado de sesión, el candado RLock, los controladores creados por llamada y el único Buscador compartido.</p><p class="elems"><b>Elementos:</b> Puertos js_api, sqlite y dialogos/red; partes _ejecutar, _usuario, _candado, Controladores y Buscador.</p><div class="lienzo"><img src="uml/svg/06_estructura_compuesta.svg" alt="Diagrama de estructura compuesta" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d7"><h2>Diagrama de perfil</h2><p>Define estereotipos propios que nombran las capas del sistema: «vista», «puente», «controlador» y «modelo». Es un perfil didáctico para explicar la arquitectura; no existe como perfil UML formal dentro del código.</p><p class="elems"><b>Elementos:</b> Estereotipos vista, puente, controlador, modelo; metaclases Class y Component.</p><div class="lienzo"><img src="uml/svg/07_perfil.svg" alt="Diagrama de perfil" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d8"><h2>Diagrama de casos de uso</h2><p>Un solo actor humano, el Operador, y tres sistemas externos. Casi todos los casos requieren iniciar sesión. Importar capas, importar desde My Maps y buscar una dirección extienden la consulta del mapa, cuyo mapa base proviene de OpenStreetMap.</p><p class="elems"><b>Elementos:</b> Operador; casos de validar, clientes, dashboard, historial, consultas SQL, reportes, mapa, tema; actores OSM, Nominatim y My Maps.</p><div class="lienzo"><img src="uml/svg/08_casos_uso.svg" alt="Diagrama de casos de uso" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d9"><h2>Diagrama de secuencia</h2><p>Orden temporal de los mensajes de una validación: desde la pantalla hasta SQLite y de regreso. Muestra la rama de error (datos inválidos) y la rama normal (cobertura simulada, búsqueda del cliente con su rango e inserción en el historial).</p><p class="elems"><b>Elementos:</b> Operador, validar.js, api.js, Api, ValidarController, validaciones, models.consultas, SQLite.</p><div class="lienzo"><img src="uml/svg/09_secuencia.svg" alt="Diagrama de secuencia" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d10"><h2>Diagrama de actividades</h2><p>Flujo de la validación con calles por responsable (operador, interfaz, API/controlador, modelo/SQLite) y las decisiones: sesión activa, datos válidos y DNI registrado.</p><p class="elems"><b>Elementos:</b> Decisiones: ¿Hay sesión?, ¿Datos válidos?, ¿DNI registrado?; acciones de cada capa.</p><div class="lienzo"><img src="uml/svg/10_actividades.svg" alt="Diagrama de actividades" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d11"><h2>Diagrama de máquina de estados</h2><p>Estados de la sesión (sin sesión, autenticando, sesión activa) y, dentro de la sesión activa, la navegación entre las ocho pantallas mediante rutas hash.</p><p class="elems"><b>Elementos:</b> Sin sesión, Autenticando, Sesión activa; subestados Validar, Mapa, Dashboard, Clientes, Historial, Consultas SQL, Reportes.</p><div class="lienzo"><img src="uml/svg/11_estados.svg" alt="Diagrama de máquina de estados" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d12"><h2>Diagrama de comunicación</h2><p>Los mismos colaboradores de la secuencia, pero organizados por sus enlaces; el orden se expresa con mensajes numerados (1, 1.1, 1.1.1, 1.1.2…) y la respuesta final con el número 2.</p><p class="elems"><b>Elementos:</b> validar.js, Api, ValidarController, validaciones, models.consultas, SQLite.</p><div class="lienzo"><img src="uml/svg/12_comunicacion.svg" alt="Diagrama de comunicación" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d13"><h2>Diagrama de resumen de interacción</h2><p>Visión de alto nivel de una sesión de uso: inicio de sesión, validación y, en paralelo y en cualquier orden, mapa, clientes y consultas; reporte opcional y cierre de sesión. Cada nodo «ref» remite a un diagrama detallado.</p><p class="elems"><b>Elementos:</b> Nodos ref sd, decisión de credenciales, bifurcación paralela, reporte opcional.</p><div class="lienzo"><img src="uml/svg/13_resumen_interaccion.svg" alt="Diagrama de resumen de interacción" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d14"><h2>Diagrama de tiempos</h2><p>Evolución de estado de la vista, el puente, el controlador y SQLite durante una llamada validar(). El eje es lógico: el proyecto no mide ni garantiza latencias.</p><p class="elems"><b>Elementos:</b> Líneas de vida Vista JS, Puente/Api, Controlador y SQLite (SELECT e INSERT).</p><div class="lienzo"><img src="uml/svg/14_tiempos.svg" alt="Diagrama de tiempos" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d15"><h2>Modelo entidad-relación</h2><p>Cinco tablas. usuarios se relaciona con consultas mediante una clave foránea; clientes y consultas se clasifican con rangos_riesgo por un JOIN de intervalo (score BETWEEN score_min AND score_max), no por clave foránea.</p><div class="lienzo"><img src="uml/svg/15_er.svg" alt="Modelo entidad-relación" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d16"><h2>Inicio de la aplicación</h2><p>Del main.py a la pantalla de login: registro de eventos, comprobación de WebView2, base de datos, ventana pywebview y consulta de sesión.</p><div class="lienzo"><img src="uml/svg/16_inicio.svg" alt="Inicio de la aplicación" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d17"><h2>Importación de capas del mapa</h2><p>Del archivo KMZ/KML o enlace de My Maps a la capa dibujada: validaciones, parser seguro, GeoJSON y SQLite.</p><div class="lienzo"><img src="uml/svg/17_mapa.svg" alt="Importación de capas del mapa" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+<section id="d18"><h2>Construcción y distribución del EXE</h2><p>build.ps1 ejecuta PyInstaller con la carpeta web incluida y tkinter excluido, y comprime el resultado en un ZIP.</p><div class="lienzo"><img src="uml/svg/18_build.svg" alt="Construcción y distribución del EXE" loading="lazy" tabindex="0" title="Clic para ampliar / reducir"></div></section>
+</main>
+<script>
+document.querySelectorAll('.lienzo img').forEach(i=>{
+  const t=()=>i.classList.toggle('grande');
+  i.addEventListener('click',t);
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+});
+</script></body></html>

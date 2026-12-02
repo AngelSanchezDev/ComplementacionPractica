@@ -1,0 +1,24 @@
+@startuml
+!include _estilo.iuml
+title Inicio de la aplicación
+start
+:Ejecutar main.py o el EXE;
+:ventana.main();
+:Configurar datos/ y app.log (rotativo 512 KB);
+if (¿WebView2 instalado?\n(registro de Windows)) then (no)
+  :Mostrar aviso de Windows;
+  stop
+else (sí)
+endif
+:Api() → database.conectar()\n(crea/migra tablas y siembra demo si está vacía);
+:webview.create_window(js_api=api);
+:webview.start(gui="edgechromium",\nstorage_path=datos/webview);
+:Carga index.html + app.js;
+:app.js espera pywebviewready y llama sesion();
+if (¿Hay sesión?) then (no)
+  :Mostrar login;
+else (sí)
+  :Cargar rangos y barra lateral;
+endif
+stop
+@enduml

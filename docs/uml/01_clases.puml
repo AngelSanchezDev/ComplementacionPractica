@@ -1,0 +1,88 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Diagrama de clases — Api, controladores y errores
+hide empty members
+left to right direction
+
+class Api {
+  - _conn : sqlite3.Connection
+  - _candado : RLock
+  - _usuario : dict
+  - _buscador : Buscador
+  + sesion()
+  + iniciar_sesion(usuario, password)
+  + cerrar_sesion()
+  + validar(coordenadas, dni)
+  + clientes_buscar(...)
+  + cliente_crear / actualizar / eliminar()
+  + dashboard() / historial()
+  + consulta_ejecutar(clave)
+  + reporte_generar(clave, ...)
+  + mapa_importar_archivo() / mapa_buscar()
+  - _ejecutar(accion)
+}
+
+class LoginController {
+  + iniciar_sesion(usuario, password)
+}
+class ValidarController {
+  + validar(texto_coordenadas, texto_dni)
+}
+class ClientesController {
+  + buscar() / obtener() / existe()
+  + crear() / actualizar() / eliminar()
+}
+class DashboardController {
+  + resumen()
+}
+class HistorialController {
+  + listar(limite)
+}
+class ConsultasController {
+  + catalogo()
+  + ejecutar(clave)
+}
+class MapaController {
+  + importar_archivo(ruta)
+  + importar_url(url)
+  + capas_en_punto(lat, lon)
+  + buscar_direccion(texto)
+}
+class ReportesController {
+  + documentos()
+  + generar(clave, ruta, nivel, desde, hasta)
+}
+class Buscador {
+  + buscar(texto)
+  - _esperar_turno()
+}
+
+class APIError <<exception>> {
+  + code : str
+}
+class LoginError <<exception>>
+class ScoreError <<exception>>
+class ValidationError <<exception>>
+
+Api *-- "0..*" LoginController : crea por llamada
+Api ..> ValidarController
+Api ..> ClientesController
+Api ..> DashboardController
+Api ..> HistorialController
+Api ..> ConsultasController
+Api ..> MapaController
+Api ..> ReportesController
+Api o-- "1" Buscador
+MapaController --> Buscador
+
+APIError <|-- LoginError
+APIError <|-- ScoreError
+APIError <|-- ValidationError
+
+note bottom of Api
+  Único objeto que JavaScript puede llamar.
+  Cada método devuelve {ok, data} o
+  {ok:false, error, codigo}.
+end note
+@enduml

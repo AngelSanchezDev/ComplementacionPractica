@@ -1,0 +1,36 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Diagrama de despliegue — equipo con Windows
+
+node "PC con Windows 10/11" as pc {
+  node "Proceso JSConnect-Win-Coverage.exe\n(PyInstaller: onefile + windowed)" as exe {
+    artifact "Intérprete Python +\nbibliotecas" as py
+    artifact "validator_app/web\n(HTML, CSS, JS, Leaflet, fuentes)" as web
+  }
+  node "Microsoft Edge WebView2 Runtime\n(instalado en Windows)" as wv
+  folder "datos/ (junto al .exe)" as datos {
+    database "jsconnect.db" as db
+    artifact "app.log" as log
+    folder "webview/ (perfil)" as perfil
+  }
+}
+
+cloud "Internet" as net {
+  node "tile.openstreetmap.org" as osm
+  node "nominatim.openstreetmap.org" as nom
+  node "google.com/maps/d (My Maps)" as mm
+}
+
+exe --> wv : pywebview\n(edgechromium)
+exe --> db : sqlite3
+exe --> log
+wv --> perfil
+wv ..> osm : HTTPS
+exe ..> nom : HTTPS
+exe ..> mm : HTTPS
+note bottom of pc
+  El EXE no incluye WebView2: debe existir en el equipo.
+  Si falta, ventana.py avisa y cierra.
+end note
+@enduml

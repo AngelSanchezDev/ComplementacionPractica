@@ -1,0 +1,46 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Diagrama de casos de uso
+left to right direction
+actor "Operador" as op
+actor "OpenStreetMap" as osm <<sistema>>
+actor "Nominatim" as nom <<sistema>>
+actor "Google My Maps" as mm <<sistema>>
+
+rectangle "JSConnect Win Coverage" {
+  usecase "Iniciar sesión" as UC1
+  usecase "Validar cliente\n(coordenadas + DNI)" as UC2
+  usecase "Gestionar clientes\n(CRUD)" as UC3
+  usecase "Ver dashboard\nde riesgo" as UC4
+  usecase "Consultar historial" as UC5
+  usecase "Ejecutar consultas SQL\n(catálogo de JOIN)" as UC6
+  usecase "Generar reporte PDF" as UC7
+  usecase "Consultar mapa\ndel Perú" as UC12
+  usecase "Importar capas\nKMZ/KML" as UC8
+  usecase "Importar desde\nMy Maps" as UC9
+  usecase "Buscar dirección" as UC10
+  usecase "Cambiar tema" as UC11
+}
+
+op --> UC2
+op --> UC3
+op --> UC4
+op --> UC5
+op --> UC6
+op --> UC7
+op --> UC12
+op --> UC11
+op --> UC1
+
+UC2 ..> UC1 : <<include>>
+UC3 ..> UC1 : <<include>>
+UC7 ..> UC1 : <<include>>
+UC8 ..> UC12 : <<extend>>
+UC9 ..> UC12 : <<extend>>
+UC10 ..> UC12 : <<extend>>
+
+osm -- UC12
+nom -- UC10
+mm -- UC9
+@enduml

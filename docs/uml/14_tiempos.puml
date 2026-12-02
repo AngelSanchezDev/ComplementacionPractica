@@ -1,0 +1,46 @@
+@startuml
+!include _estilo.iuml
+title Diagrama de tiempos — una llamada validar() (eje lógico, sin latencias reales)
+scale 1 as 170 pixels
+concise "Vista JS" as V
+concise "Puente / Api" as A
+concise "Controlador" as C
+robust "SQLite" as D
+
+@0
+V is "Espera"
+A is "Libre"
+C is "Libre"
+D is "Libre"
+
+@1
+V is "validar()"
+A is "Sesión+lock"
+
+@2
+V is "Espera"
+A is "Delega"
+C is "Valida"
+
+@3
+C is "Consulta"
+D is "SELECT"
+
+@4
+D is "INSERT"
+
+@5
+D is "Libre"
+C is "Resultado"
+
+@6
+C is "Libre"
+A is "Sobre JSON"
+
+@7
+A is "Libre"
+V is "Muestra"
+
+@8
+V is "Espera"
+@enduml

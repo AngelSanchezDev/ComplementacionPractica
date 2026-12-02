@@ -1,0 +1,29 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Diagrama de paquetes
+
+package "validator_app" {
+  package "web — Vista" as web
+  package "api.py — Puente" as api
+  package "controllers — Controlador" as ctrl
+  package "models — Modelo" as mod
+  package "views — PDF" as views
+  package "ventana.py" as vent
+}
+package "tools — desarrollo" as tools
+package "tests — pytest" as tests
+package "build.ps1" as build
+
+vent ..> api
+web ..> api : window.pywebview.api
+api ..> ctrl
+ctrl ..> mod
+ctrl ..> views
+tools ..> mod
+tools ..> api
+tests ..> api
+tests ..> ctrl
+tests ..> mod
+build ..> web : add-data
+@enduml

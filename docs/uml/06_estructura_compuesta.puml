@@ -1,0 +1,25 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Estructura compuesta — partes internas de Api
+
+component "Api" as Api {
+  portin "js_api" as p_in
+  portout "sqlite" as p_db
+  portout "dialogos / red" as p_ext
+
+  component "_ejecutar()\nsesión + RLock + sobre {ok}" as ej
+  component "_usuario\n(sesión en memoria)" as ses
+  component "_candado : RLock" as lock
+  component "Buscador\n(1 solicitud/s)" as bus
+  component "Controladores\n(creados por llamada)" as ctrls
+}
+
+p_in --> ej
+ej --> ses : comprueba
+ej --> lock : with
+ej --> ctrls : accion()
+ctrls --> p_db : _conn compartida
+ctrls --> bus
+bus --> p_ext
+@enduml

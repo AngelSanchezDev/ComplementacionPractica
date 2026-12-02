@@ -1,0 +1,28 @@
+@startuml
+!include _estilo.iuml
+title Importación de capas del mapa
+start
+:El operador elige KMZ/KML\no pega un enlace de My Maps;
+if (¿Origen?) then (archivo)
+  :Diálogo nativo de apertura;
+  :Comprobar extensión .kmz / .kml;
+else (enlace)
+  :Validar host permitido y extraer mid;
+  :Descargar KML (redirecciones seguras);
+endif
+:Limitar tamaño (25 MB);
+:Parser seguro (defusedxml)\nKML → GeoJSON;
+if (¿Tiene elementos?) then (no)
+  :Error "sin geometrías";
+  stop
+else (sí)
+endif
+:Guardar en capas_mapa (SQLite);
+:Leaflet dibuja la capa\n(encuadre limitado a Perú);
+:Clic en el mapa → capas_en_punto()\n(punto dentro de polígono);
+stop
+note right
+  Mapa base (OSM), My Maps y Nominatim
+  requieren Internet; el resto es local.
+end note
+@enduml

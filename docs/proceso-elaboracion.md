@@ -5,6 +5,13 @@ partir de un proyecto empresarial de escritorio, hasta convertirlo en el sistema
 escolar actual: login local, validación de cobertura y de score crediticio con
 base de datos SQLite propia.
 
+> **Nota:** este documento es una **bitácora histórica**. Las etapas 1 a 8 describen
+> versiones anteriores (interfaz Tkinter/CustomTkinter, `validator_app/core/db.py`,
+> `theme.py`, `views/*_view.py`), que ya no existen. La arquitectura vigente es la de la
+> **Etapa 9** (interfaz web con pywebview, MVC en `models/`, `controllers/`, `views/`);
+> la base de datos actual vive en `validator_app/models/database.py`. Ver `README.md` y
+> `docs/guia-tecnica-y-exposicion.docx`.
+
 ## Etapa 1 — Punto de partida
 
 El proyecto original (`JSConnect-Win-Coverage`, repositorio de la empresa) era un
@@ -93,7 +100,7 @@ correo `noreply` que GitHub genera para la cuenta
 
 ## Etapa 6 — Rediseño de UX/UI, tabla de riesgos, CRUD y datos masivos
 
-Esta es la versión actual del sistema. Se amplió el proyecto en cuatro frentes:
+Esta fue la versión vigente en su momento (hoy reemplazada por la Etapa 9). Se amplió el proyecto en cuatro frentes:
 
 1. **Interfaz nueva con CustomTkinter**, en vez de Tkinter/ttk puro: pantalla de
    login con tarjeta centrada, una barra lateral de navegación (Validar /

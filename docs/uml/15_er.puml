@@ -1,0 +1,61 @@
+@startuml
+!include _estilo.iuml
+!pragma layout smetana
+title Modelo entidad-relación — base SQLite (5 tablas)
+hide circle
+skinparam linetype ortho
+
+entity usuarios {
+  * id : INTEGER <<PK>>
+  --
+  * usuario : TEXT <<UNIQUE>>
+  * password_hash : TEXT
+  * salt : TEXT
+  nombre : TEXT
+}
+entity consultas {
+  * id : INTEGER <<PK>>
+  --
+  usuario_id : INTEGER <<FK>>
+  * dni : TEXT
+  * lat : REAL
+  * lon : REAL
+  * cobertura : TEXT
+  score : INTEGER (nullable)
+  fecha : TEXT
+}
+entity clientes {
+  * dni : TEXT <<PK>> (8 dígitos)
+  --
+  * nombre : TEXT
+  * score : INTEGER (0..1000)
+}
+entity rangos_riesgo {
+  * id : INTEGER <<PK>>
+  --
+  * score_min : INTEGER
+  * score_max : INTEGER
+  * riesgo : TEXT <<UNIQUE>>
+  * calificacion : TEXT
+  * color : TEXT
+}
+entity capas_mapa {
+  * id : INTEGER <<PK>>
+  --
+  * nombre : TEXT
+  origen : TEXT
+  * geojson : TEXT
+  * visible : INTEGER (0/1)
+  creada : TEXT
+}
+
+usuarios ||--o{ consultas : realiza\n(ON DELETE SET NULL)
+clientes }o..o| rangos_riesgo : score BETWEEN\nscore_min AND score_max
+consultas }o..o| rangos_riesgo : score BETWEEN
+consultas }o..o| clientes : dni (sin FK)
+
+note bottom of capas_mapa
+  Independiente: no se relaciona con otras tablas.
+  Las líneas punteadas son uniones por valor (JOIN), no claves foráneas.
+end note
+@enduml

@@ -162,8 +162,9 @@ LIMIT 20;
 
 La aplicación trae, listas para ejecutar desde la interfaz, cinco consultas que
 muestran distintos tipos de `JOIN` sobre las mismas tablas. Viven en
-`validator_app/core/db.py` (diccionario `CONSULTAS_CATALOGO`) y se ejecutan con
-`ejecutar_consulta_catalogo(conn, clave)`.
+`validator_app/models/consultas.py` (diccionario `CONSULTAS_CATALOGO`) y se ejecutan con
+`ejecutar_consulta_catalogo(conn, clave)`. La ruta `validator_app/core/db.py` pertenecía a una
+estructura anterior y ya no existe en el repositorio actual.
 
 **1. `clientes_riesgo` — INNER JOIN simple.** Cada cliente con su nivel de
 riesgo. Con `INNER JOIN`, solo aparecen clientes que sí encuentran un rango

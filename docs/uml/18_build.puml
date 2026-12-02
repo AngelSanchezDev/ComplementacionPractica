@@ -1,0 +1,21 @@
+@startuml
+!include _estilo.iuml
+title Construcción y distribución del EXE
+start
+:powershell build.ps1;
+:Usar .venv\Scripts\python.exe (o python del PATH);
+:python -m PyInstaller --clean --noconfirm\n--onefile --windowed;
+fork
+  :--add-data validator_app\web;
+fork again
+  :--exclude-module tkinter;
+fork again
+  :--name JSConnect-Win-Coverage;
+end fork
+:dist\JSConnect-Win-Coverage.exe;
+:Compress-Archive → .zip;
+:Enviar el ZIP al usuario;
+:El usuario extrae y ejecuta el .exe\n(Windows con WebView2);
+:Se crea datos/ junto al EXE;
+stop
+@enduml
